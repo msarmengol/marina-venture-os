@@ -1,0 +1,121 @@
+import json
+from pathlib import Path
+from openai import OpenAI
+from tools.datetime_tool import get_current_time
+
+
+class ChiefOfStaffAgent:
+    def __init__(
+        self,
+        prompt_path: str = "prompts/chief_of_staff.txt",
+        memory_path: str = "memory/conversation.json",
+        profile_path: str = "memory/profile.json",
+        projects_path: str = "memory/projects.json",
+        decisions_path: str = "memory/decisions.json",
+        model: str = "gpt-4.1-mini"
+    ):
+        self.client = OpenAI()
+        self.model = model
+        self.system_prompt = self._load_prompt(prompt_path)
+        self.memory_path = Path(memory_path)
+        self.conversation_history = self._load_memory()
+        self.profile = self._load_json(profile_path)
+        self.projects = self._load_json(projects_path)
+        self.decisions = self._load_json(decisions_path)
+
+    def _load_json(self, file_path: str):
+        path = Path(file_path)
+
+        if not path.exists():
+            return None
+
+        if path.stat().st_size == 0:
+            return None
+
+        try:
+            with open(path, "r", encoding="utf-8") as file:
+                return json.load(file)
+
+        except json.JSONDecodeError:
+            print(f"Aviso: el archivo {file_path} está vacío o corrupto.")
+            return None
+         
+    def _load_prompt(self, prompt_path: str) -> str:
+        with open(prompt_path, "r", encoding="utf-8") as file:
+            return file.read()
+
+    def _load_memory(self) -> list:
+        if not self.memory_path.exists():
+            return []
+
+        if self.memory_path.stat().st_size == 0:
+            return []
+
+        try:
+            with open(self.memory_path, "r", encoding="utf-8") as file:
+                return json.load(file)
+
+        except json.JSONDecodeError:
+            print("Aviso: la memoria estaba vacía o corrupta. Se inicia memoria nueva.")
+            return []
+
+    def _save_memory(self) -> None:
+        self.memory_path.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(self.memory_path, "w", encoding="utf-8") as file:
+            json.dump(
+                self.conversation_history,
+                file,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+    def respond(self, user_input: str) -> str:
+        self.conversation_history.append(
+            {"role": "user", "content": user_input}
+        )
+
+        if " hora " in user_input.lower():
+            current_time = get_current_time()
+            answer = f"La fecha y hora actuales son: {current_time}"
+
+            self.conversation_history.append(
+                {"role": "assistant", "content": answer}
+            )
+
+            self._save_memory()
+            return answer
+
+        structured_memory = f"""
+        PERFIL DE MARINA:
+        {json.dumps(self.profile, ensure_ascii=False, indent=2)}
+
+        PROYECTOS:
+        {json.dumps(self.projects, ensure_ascii=False, indent=2)}
+
+        DECISIONES:
+        {json.dumps(self.decisions, ensure_ascii=False, indent=2)}
+        """
+
+        messages = [
+            {"role": "system", "content": self.system_prompt},
+            {"role": "system", "content": structured_memory}
+        ]
+
+        recent_history = self.conversation_history[-10:]
+        messages.extend(recent_history)
+
+        response = self.client.responses.create(
+            model=self.model,
+            input=messages,
+        )
+
+        answer = response.output_text
+
+        self.conversation_history.append(
+            {"role": "assistant", "content": answer}
+        )
+
+        self._save_memory()
+
+        return answer

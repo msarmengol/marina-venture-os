@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "allowed_statuses": {
+      "idea": "Oportunidad identificada pero aún no convertida en proyecto activo",
+      "active": "Proyecto actualmente en ejecución",
+      "paused": "Proyecto temporalmente aparcado",
+      "finished": "Proyecto completado y archivado"
+    },
+    "allowed_priorities": {
+      "high": "Proyecto estratégico",
+      "medium": "Proyecto importante pero no prioritario",
+      "low": "Proyecto secundario o exploratorio"
+    },
+    "review_rule": "En cada revisión estratégica, revisar primero proyectos active/high, después active/medium y finalmente el resto."
+  },
+
+  "projects": [
+    {
+      "name": "Marina Venture OS",
+      "status": "active",
+      "priority": "high",
+      "description": "Agente personal en Python para ayudar a Marina a organizar proyectos, decisiones, memoria y ejecución emprendedora.",
+      "current_phase": "Fase 2B: memoria estructurada",
+      "stack": {
+        "os": "macOS",
+        "editor": "VS Code",
+        "language": "Python",
+        "environment": "venv",
+        "llm_provider": "OpenAI API",
+        "current_model": "gpt-4.1-mini"     
+        },
+        "principles": [
+          "Aprender mientras se construye",
+          "Avanzar de forma práctica y formativa",
+          "Evitar complejidad innecesaria",
+          "Mantener arquitectura clara",
+          "Separar memoria, prompts, tools y agentes"
+        ]
+    },  
+    {
+      "name": "Servicios de IA para pequeñas empresas",
+      "status": "active",
+      "priority": "high",
+      "description": "Línea de negocio orientada a ofrecer programación Python, automatización y consultoría de implantación de IA a pequeñas empresas y organizaciones."
+
+    },
+    {
+      "name": "Servicios de filmación y tratamiento de datos con drones",
+      "status": "idea",
+      "priority": "low",
+      "description": "Línea de negocio orientada a seguimiento visual de obras, reportes audiovisuales, documentación técnica y comunicación de avance mediante drones."
+    },
+    {
+      "name": "Marca personal emprendedora",
+      "status": "paused",
+      "priority": "medium",
+      "description": "Proyecto de construcción de marca personal de Marina como emprendedora, con presencia online, narrativa audiovisual y posicionamiento como consultora de IA y servicios profesionales con drones."
+    }
+  ]
+}

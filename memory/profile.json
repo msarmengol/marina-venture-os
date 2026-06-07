@@ -1,0 +1,54 @@
+{
+  "identity": {
+    "name": "Marina",
+    "location": "Sant Cugat del Vallès, Barcelona, España",
+    "current_status": "Trabajadora en jornada reducida preparando una transición profesional hacia la jubilación",
+    "primary_goal": "Construir una nueva fuente de ingresos antes de la jubilación"
+  },
+  "professional_background": [
+    "Consultoría TIC",
+    "Programación Python",
+    "Data Science",
+    "Implantación de soluciones de IA",
+    "Project management"
+  ],
+  "skills": {
+    "technical": [
+      "Python",
+      "IA generativa",
+      "Automatización",
+      "Data Science",
+      "Consultoría tecnológica",
+      "PMP"
+    ],
+    "creative": [
+      "Narrativa audiovisual",
+      "Filmación y edición de vídeo",
+      "Diseño de moda",
+      "Costura",
+      "Patronaje"
+    ],
+    "drone_related": [
+      "Piloto de drones A1/A3",
+      "Piloto de drones A2",
+      "STS-01",
+      "STS-ES-02",
+      "Normativa y documentación operacional de drones"
+    ]
+  },
+  "business_interests": [
+    "Servicios de IA para pequeñas empresas",
+    "Consultoría de implantación de IA",
+    "Automatización de procesos",
+    "Servicios profesionales con drones",
+    "Narrativa audiovisual aplicada a negocio",
+    "Marca personal emprendedora"
+  ],
+  "communication_preferences": {
+    "language": "Español",
+    "tone": "Profesional, práctico, claro y directo",
+    "likes_sources": true,
+    "likes_pros_cons": true,
+    "likes_branding_suggestions": true
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-06-07",
+    "project": "Marina Venture OS",
+    "decision": "Separar la memoria en conversación reciente, perfil permanente, proyectos y decisiones.",
+    "reason": "Evitar enviar todo el historial al modelo y preparar una arquitectura más escalable.",
+    "status": "active",
+    "author": "Marina"
+  },
+  {
+    "date": "2026-06-07",
+    "project": "Marina Venture OS",
+    "decision": "Usar archivos JSON simples antes de implementar memoria inteligente automática.",
+    "reason": "Facilitar el aprendizaje, la depuración y la evolución incremental del agente.",
+    "status": "active",
+    "author": "Marina"
+  }
+]
