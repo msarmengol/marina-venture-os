@@ -19,3 +19,6 @@ logs/
 
 # Opcional
 *.log
+
+#No compartir resultados de conversaciones
+memory/conversation.json
