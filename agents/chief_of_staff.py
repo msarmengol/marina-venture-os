@@ -1,8 +1,7 @@
 import json
 from pathlib import Path
 from openai import OpenAI
-from tools.datetime_tool import get_current_time
-
+from tools.tool_manager import ToolManager
 
 class ChiefOfStaffAgent:
     def __init__(
@@ -22,6 +21,7 @@ class ChiefOfStaffAgent:
         self.profile = self._load_json(profile_path)
         self.projects = self._load_json(projects_path)
         self.decisions = self._load_json(decisions_path)
+        self.tool_manager = ToolManager()
 
     def _load_json(self, file_path: str):
         path = Path(file_path)
@@ -75,16 +75,15 @@ class ChiefOfStaffAgent:
             {"role": "user", "content": user_input}
         )
 
-        if " hora " in user_input.lower():
-            current_time = get_current_time()
-            answer = f"La fecha y hora actuales son: {current_time}"
+        tool_response = self.tool_manager.handle(user_input)
 
+        if tool_response:
             self.conversation_history.append(
-                {"role": "assistant", "content": answer}
+                {"role": "assistant", "content": tool_response}
             )
 
             self._save_memory()
-            return answer
+            return tool_response
 
         structured_memory = f"""
         PERFIL DE MARINA:
