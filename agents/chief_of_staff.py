@@ -86,7 +86,11 @@ class ChiefOfStaffAgent:
             return tool_response
 
         structured_memory = f"""
-        PERFIL DE MARINA:
+        MEMORIA ESTRUCTURADA PERMANENTE:
+        Estos datos proceden de archivos JSON curados manualmente.
+        Si un dato no aparece aquí, no digas que está en memoria permanente.
+
+        PERFIL PERMANENTE:
         {json.dumps(self.profile, ensure_ascii=False, indent=2)}
 
         PROYECTOS:
@@ -94,11 +98,17 @@ class ChiefOfStaffAgent:
 
         DECISIONES:
         {json.dumps(self.decisions, ensure_ascii=False, indent=2)}
-        """
 
+        CONVERSACIÓN RECIENTE:
+        La conversación reciente puede contener datos mencionados antes, pero no equivale a memoria permanente.
+        """
         messages = [
             {"role": "system", "content": self.system_prompt},
-            {"role": "system", "content": structured_memory}
+            {"role": "system", "content": structured_memory},
+            {
+                "role": "system",
+                "content": "A continuación se incluye conversación reciente. No la confundas con memoria permanente."
+            },
         ]
 
         recent_history = self.conversation_history[-10:]
