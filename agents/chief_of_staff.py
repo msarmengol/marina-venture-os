@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from openai import OpenAI
 from tools.tool_manager import ToolManager
+from tools.logger import log
 
 class ChiefOfStaffAgent:
     def __init__(
@@ -81,6 +82,7 @@ class ChiefOfStaffAgent:
             tool_response = self.tool_manager.handle(user_input)
 
         except Exception as error:
+            log(f"TOOLMANAGER ERROR: {error}")
             print(f"[ToolManager] Error: {error}")
             tool_response = None
 
@@ -140,6 +142,7 @@ class ChiefOfStaffAgent:
                 answer = "He recibido una respuesta vacía del modelo. Inténtalo de nuevo."
 
         except Exception as error:
+            log(f"OPENAI ERROR: {error}")
             print(f"[OpenAI] Error en la llamada al modelo: {error}")
             answer = "Ahora mismo no puedo conectar correctamente con el modelo. Revisa la conexión o la API key."
 
