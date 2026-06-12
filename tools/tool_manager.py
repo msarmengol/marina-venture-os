@@ -13,6 +13,7 @@ class ToolManager:
                     "día es hoy",
                     "dia es hoy",
                     "me dices la hora",
+                    "me puedes decir la hora",
                     "decirme la hora",
                     "dime la hora",
                     "puedes decirme la hora",
@@ -34,7 +35,7 @@ class ToolManager:
                 if trigger in user_input_lower:
                     print(f"[ToolManager] Trigger detectado: '{trigger}' -> {tool_name}")
                     result = tool_config["function"]()
-                    print(f"[ToolManager] Resultado tool: {result}")
+                    print(f"[ToolManager] Resultado obtenido desde {tool_name}")
                     return result
 
         print("[ToolManager] No se encontró ningún trigger.")

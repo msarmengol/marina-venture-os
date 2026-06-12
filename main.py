@@ -10,6 +10,9 @@ print("Marina Venture OS iniciado. Escribe 'salir' para terminar.")
 
 while True:
     user_input = input("\nMarina > ")
+    
+    if not user_input.strip():
+        continue
 
     if user_input.lower() == "salir":
         print("Agente > Hasta la próxima, Marina.")
