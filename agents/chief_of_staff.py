@@ -116,12 +116,20 @@ class ChiefOfStaffAgent:
         recent_history = self.conversation_history[-10:]
         messages.extend(recent_history)
 
-        response = self.client.responses.create(
-            model=self.model,
-            input=messages,
-        )
+        try:
+            response = self.client.responses.create(
+                model=self.model,
+                input=messages,
+            )
 
-        answer = response.output_text
+            answer = response.output_text
+
+            if not answer:
+                answer = "He recibido una respuesta vacía del modelo. Inténtalo de nuevo."
+
+        except Exception as error:
+            print(f"[OpenAI] Error en la llamada al modelo: {error}")
+            answer = "Ahora mismo no puedo conectar correctamente con el modelo. Revisa la conexión o la API key."
 
         self.conversation_history.append(
             {"role": "assistant", "content": answer}
