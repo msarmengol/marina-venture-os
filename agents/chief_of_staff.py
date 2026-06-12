@@ -77,7 +77,19 @@ class ChiefOfStaffAgent:
             {"role": "user", "content": user_input}
         )
 
-        tool_response = self.tool_manager.handle(user_input)
+        try:
+            tool_response = self.tool_manager.handle(user_input)
+
+        except Exception as error:
+            print(f"[ToolManager] Error: {error}")
+            tool_response = None
+
+        if tool_response is not None and not isinstance(tool_response, str):
+            print(
+                f"[ToolManager] Respuesta inválida: "
+                f"{type(tool_response).__name__}"
+            )
+            tool_response = None
 
         if tool_response:
             self.conversation_history.append(
