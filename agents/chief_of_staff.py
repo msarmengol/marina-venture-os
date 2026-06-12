@@ -18,28 +18,30 @@ class ChiefOfStaffAgent:
         self.system_prompt = self._load_prompt(prompt_path)
         self.memory_path = Path(memory_path)
         self.conversation_history = self._load_memory()
-        self.profile = self._load_json(profile_path)
-        self.projects = self._load_json(projects_path)
-        self.decisions = self._load_json(decisions_path)
+        self.profile = self._load_json(profile_path, {})
+        self.projects = self._load_json(projects_path, [])
+        self.decisions = self._load_json(decisions_path, [])
         self.tool_manager = ToolManager()
 
-    def _load_json(self, file_path: str):
+    def _load_json(self, file_path: str, default_value):
         path = Path(file_path)
 
         if not path.exists():
-            return None
+            print(f"[Memory] Archivo no encontrado: {file_path}")
+            return default_value
 
         if path.stat().st_size == 0:
-            return None
+            print(f"[Memory] Archivo vacío: {file_path}")
+            return default_value
 
         try:
             with open(path, "r", encoding="utf-8") as file:
                 return json.load(file)
 
         except json.JSONDecodeError:
-            print(f"Aviso: el archivo {file_path} está vacío o corrupto.")
-            return None
-         
+            print(f"[Memory] JSON inválido o corrupto: {file_path}")
+            return default_value
+                
     def _load_prompt(self, prompt_path: str) -> str:
         with open(prompt_path, "r", encoding="utf-8") as file:
             return file.read()
