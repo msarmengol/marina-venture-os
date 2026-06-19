@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from openai import OpenAI
 from tools.tool_manager import ToolManager
@@ -12,10 +13,12 @@ class ChiefOfStaffAgent:
         profile_path: str = "memory/profile.json",
         projects_path: str = "memory/projects.json",
         decisions_path: str = "memory/decisions.json",
-        model: str = "gpt-4.1-mini"
     ):
+        
+        self.model = os.environ["OPENAI_MODEL"]
+        log(f"OPENAI MODEL: {self.model}")
+
         self.client = OpenAI()
-        self.model = model
         self.system_prompt = self._load_prompt(prompt_path)
         self.memory_path = Path(memory_path)
         self.conversation_history = self._load_memory()

@@ -27,7 +27,7 @@
         "language": "Python",
         "environment": "venv",
         "llm_provider": "OpenAI API",
-        "current_model": "gpt-4.1-mini"     
+        "model_config": "OPENAI_MODEL"   
         },
         "principles": [
           "Aprender mientras se construye",
