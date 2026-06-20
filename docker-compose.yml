@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: marina_api
+    ports:
+      - "8000:8000"
+    # Mapeamos el archivo .env local dentro del contenedor
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    restart: unless-stopped
