@@ -23,7 +23,16 @@ services:
       - caddy_config:/config
     depends_on:
       - api
+      - frontend
 
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    environment:
+      - BACKEND_URL=http://api:8000
+    depends_on:
+      - api
 volumes:
   caddy_data:
   caddy_config:

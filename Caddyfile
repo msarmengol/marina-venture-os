@@ -1,3 +1,7 @@
+msarmengol.cloud {
+    reverse_proxy frontend:8501
+}
+
 api.msarmengol.cloud {
     reverse_proxy api:8000
 }
