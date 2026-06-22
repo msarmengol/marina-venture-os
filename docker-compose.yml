@@ -4,11 +4,26 @@ services:
   api:
     build: .
     container_name: marina_api
-    ports:
-      - "8000:8000"
-    # Mapeamos el archivo .env local dentro del contenedor
+    expose:
+      - "8000"
     env_file:
       - .env
-    volumes:
-      - .:/app
     restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  caddy_data:
+  caddy_config:
